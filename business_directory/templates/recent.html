@@ -5,225 +5,123 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Recent Businesses - Local Business Directory</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f4f4f4;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 2rem 0;
-            margin-bottom: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            text-align: center;
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .subtitle {
-            font-size: 1.1rem;
-            opacity: 0.9;
-        }
-
-        .back-link {
-            display: inline-block;
-            margin-bottom: 2rem;
-            padding: 10px 20px;
-            background: #667eea;
-            color: white;
-            text-decoration: none;
-            border-radius: 25px;
-            transition: all 0.3s ease;
-        }
-
-        .back-link:hover {
-            background: #5a6fd8;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        }
-
-        .page-title {
-            text-align: center;
-            color: #333;
-            margin-bottom: 1rem;
-            font-size: 2rem;
-        }
-
-        .recent-info {
-            text-align: center;
-            color: #666;
-            margin-bottom: 2rem;
-            font-size: 1.1rem;
-        }
-
-        .business-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
+        .navbar-brand {
+            font-weight: bold;
         }
 
         .business-card {
-            background: white;
-            border-radius: 15px;
-            padding: 1.5rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            position: relative;
+            transition: transform 0.2s;
         }
 
         .business-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .badge-category {
+            font-size: 0.8rem;
         }
 
         .new-badge {
             position: absolute;
             top: -10px;
             right: -10px;
-            background: #48bb78;
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: bold;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-        }
-
-        .business-name {
-            font-size: 1.4rem;
-            font-weight: bold;
-            color: #667eea;
-            margin-bottom: 0.5rem;
-        }
-
-        .business-category {
-            display: inline-block;
-            background: #e2e8f0;
-            color: #4a5568;
-            padding: 4px 12px;
-            border-radius: 15px;
-            font-size: 0.85rem;
-            margin-bottom: 1rem;
-        }
-
-        .business-info {
-            margin-bottom: 0.5rem;
-            color: #666;
-        }
-
-        .business-timestamp {
-            text-align: right;
-            color: #999;
-            font-size: 0.85rem;
-            margin-top: 1rem;
-            padding-top: 1rem;
-            border-top: 1px solid #eee;
-        }
-
-        .no-businesses {
-            text-align: center;
-            padding: 3rem;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .add-business-btn {
-            display: inline-block;
-            margin-top: 1rem;
-            padding: 12px 24px;
-            background: #48bb78;
-            color: white;
-            text-decoration: none;
-            border-radius: 25px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .add-business-btn:hover {
-            background: #38a169;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        }
-
-        @media (max-width: 768px) {
-            .business-grid {
-                grid-template-columns: 1fr;
-            }
-
-            h1 {
-                font-size: 2rem;
-            }
-
-            .container {
-                padding: 10px;
-            }
+            z-index: 10;
         }
     </style>
 </head>
 
 <body>
-    <div class="container">
-        <header>
-            <h1>Recent Businesses</h1>
-            <p class="subtitle">Most recently added businesses to our directory</p>
-        </header>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">🏢 Local Business Directory</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">🏠 Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/add">➕ Add Business</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
 
-        <a href="/" class="back-link">← Back to Homepage</a>
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <!-- Header Section -->
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <h1 class="display-4">Recent Businesses</h1>
+                <p class="lead text-muted">Most recently added businesses to our directory</p>
+                <a href="/" class="btn btn-outline-primary">← Back to Homepage</a>
+            </div>
+        </div>
 
-        <h2 class="page-title">🕐 Recently Added Businesses</h2>
-
-        <p class="recent-info">
-            Showing the most recently added businesses to our directory
-        </p>
+        <!-- Page Title -->
+        <div class="row mb-3">
+            <div class="col-12 text-center">
+                <h2 class="h4">🕐 Recently Added Businesses</h2>
+                <p class="text-muted">Showing the most recently added businesses to our directory</p>
+            </div>
+        </div>
 
         {% if businesses %}
-        <div class="business-grid">
+        <!-- Business Cards Grid -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
             {% for business in businesses %}
-            <div class="business-card">
-                <div class="new-badge">NEW</div>
-                <h3 class="business-name">{{ business.name }}</h3>
-                <span class="business-category">{{ business.category }}</span>
+            <div class="col">
+                <div class="card business-card h-100 shadow-sm position-relative">
+                    <div class="new-badge">
+                        <span class="badge bg-success">NEW</span>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">{{ business.name }}</h5>
+                        <span class="badge bg-secondary badge-category">{{ business.category }}</span>
 
-                <div class="business-info">
-                    <strong>📍 Location:</strong> {{ business.location }}
-                </div>
-
-                <div class="business-timestamp">
-                    Added: {{ business.created_at.strftime('%Y-%m-%d %H:%M:%S') }}
+                        <div class="mt-3">
+                            <p class="mb-2">
+                                <strong>📍 Location:</strong><br>
+                                <small class="text-muted">{{ business.location }}</small>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-light">
+                        <small class="text-muted">
+                            Added: {{ business.created_at.strftime('%Y-%m-%d %H:%M:%S') }}
+                        </small>
+                    </div>
                 </div>
             </div>
             {% endfor %}
         </div>
         {% else %}
-        <div class="no-businesses">
-            <h3>No recent businesses found</h3>
-            <p>Be the first to add a business to the directory!</p>
-            <a href="/add" class="add-business-btn">Add Your Business</a>
+        <!-- No Businesses State -->
+        <div class="row">
+            <div class="col-12">
+                <div class="text-center py-5">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h3 class="card-title text-muted">No recent businesses found</h3>
+                            <p class="card-text text-muted">Be the first to add a business to the directory!</p>
+                            <a href="/add" class="btn btn-success">Add Your Business</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
         {% endif %}
     </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>
