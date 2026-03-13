@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,117 +11,87 @@
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
             color: #333;
             background-color: #f4f4f4;
         }
-        
+
         .container {
             max-width: 800px;
             margin: 0 auto;
             padding: 20px;
         }
-        
+
         header {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             padding: 2rem 0;
             margin-bottom: 2rem;
             border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-        
-        .header-content {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             text-align: center;
         }
-        
+
         h1 {
             font-size: 2.5rem;
             margin-bottom: 0.5rem;
         }
-        
+
         .subtitle {
             font-size: 1.1rem;
             opacity: 0.9;
         }
-        
-        .nav-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin: 2rem 0;
-            flex-wrap: wrap;
-        }
-        
-        .btn {
-            padding: 12px 24px;
-            border: none;
-            border-radius: 25px;
-            cursor: pointer;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
+
+        .back-link {
             display: inline-block;
-        }
-        
-        .btn-primary {
+            margin-bottom: 2rem;
+            padding: 10px 20px;
             background: #667eea;
             color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
         }
-        
-        .btn-primary:hover {
+
+        .back-link:hover {
             background: #5a6fd8;
             transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
         }
-        
-        .btn-secondary {
-            background: #48bb78;
-            color: white;
-        }
-        
-        .btn-secondary:hover {
-            background: #38a169;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-        }
-        
+
         .form-container {
             background: white;
             padding: 2rem;
             border-radius: 15px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
-        
+
         .form-title {
             text-align: center;
             color: #333;
             margin-bottom: 2rem;
             font-size: 1.8rem;
         }
-        
+
         .form-group {
             margin-bottom: 1.5rem;
         }
-        
+
         label {
             display: block;
             margin-bottom: 0.5rem;
             font-weight: 600;
             color: #555;
         }
-        
+
         .required {
             color: #e53e3e;
         }
-        
+
         input[type="text"],
-        input[type="email"],
-        input[type="tel"],
-        textarea,
         select {
             width: 100%;
             padding: 12px;
@@ -130,24 +101,12 @@
             outline: none;
             transition: border-color 0.3s ease;
         }
-        
+
         input:focus,
-        textarea:focus,
         select:focus {
             border-color: #667eea;
         }
-        
-        textarea {
-            resize: vertical;
-            min-height: 120px;
-        }
-        
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-        }
-        
+
         .submit-btn {
             background: #48bb78;
             color: white;
@@ -161,144 +120,95 @@
             display: block;
             margin: 2rem auto 0;
         }
-        
+
         .submit-btn:hover {
             background: #38a169;
             transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
         }
-        
-        .alert {
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
             padding: 1rem;
             border-radius: 8px;
             margin-bottom: 1rem;
             text-align: center;
         }
-        
-        .alert-success {
-            background: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
-        
-        .alert-error {
-            background: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
-        
-        .help-text {
-            font-size: 0.85rem;
-            color: #666;
-            margin-top: 0.25rem;
-        }
-        
+
         @media (max-width: 768px) {
-            .form-row {
-                grid-template-columns: 1fr;
-            }
-            
             h1 {
                 font-size: 2rem;
             }
-            
-            .nav-buttons {
-                flex-direction: column;
-                align-items: center;
+
+            .container {
+                padding: 10px;
             }
-            
-            .btn {
-                width: 200px;
-                text-align: center;
+
+            .form-container {
+                padding: 1.5rem;
             }
         }
     </style>
 </head>
+
 <body>
     <div class="container">
         <header>
-            <div class="header-content">
-                <h1>🏢 Local Business Directory</h1>
-                <p class="subtitle">Add your business to our community directory</p>
-            </div>
+            <h1>Add Business</h1>
+            <p class="subtitle">Add your business to our community directory</p>
         </header>
-        
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    <div class="alert alert-{{ category }}">
-                        {{ message }}
-                    </div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
-        
-        <div class="nav-buttons">
-            <a href="{{ url_for('index') }}" class="btn btn-primary">🏠 Home</a>
-            <a href="{{ url_for('recent_businesses') }}" class="btn btn-primary">🕐 Recent</a>
-        </div>
-        
+
+        <a href="/" class="back-link">← Back to Homepage</a>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
         <div class="form-container">
             <h2 class="form-title">📝 Add Your Business</h2>
-            
-            <form method="POST">
+
+            <form method="POST" action="/add">
                 <div class="form-group">
                     <label for="name">Business Name <span class="required">*</span></label>
                     <input type="text" id="name" name="name" required placeholder="Enter your business name">
                 </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="category">Category <span class="required">*</span></label>
-                        <select id="category" name="category" required>
-                            <option value="">Select a category</option>
-                            <option value="Restaurant">Restaurant</option>
-                            <option value="Retail">Retail</option>
-                            <option value="Technology">Technology</option>
-                            <option value="Healthcare">Healthcare</option>
-                            <option value="Education">Education</option>
-                            <option value="Professional Services">Professional Services</option>
-                            <option value="Grocery">Grocery</option>
-                            <option value="Entertainment">Entertainment</option>
-                            <option value="Automotive">Automotive</option>
-                            <option value="Beauty">Beauty</option>
-                            <option value="Fitness">Fitness</option>
-                            <option value="Other">Other</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="phone">Phone <span class="required">*</span></label>
-                        <input type="tel" id="phone" name="phone" required placeholder="+1-555-1234">
-                    </div>
-                </div>
-                
+
                 <div class="form-group">
-                    <label for="address">Address <span class="required">*</span></label>
-                    <input type="text" id="address" name="address" required placeholder="123 Main Street, City, State">
+                    <label for="category">Category <span class="required">*</span></label>
+                    <select id="category" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="Restaurant">Restaurant</option>
+                        <option value="Retail">Retail</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Healthcare">Healthcare</option>
+                        <option value="Education">Education</option>
+                        <option value="Professional Services">Professional Services</option>
+                        <option value="Grocery">Grocery</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Automotive">Automotive</option>
+                        <option value="Beauty">Beauty</option>
+                        <option value="Fitness">Fitness</option>
+                        <option value="Other">Other</option>
+                    </select>
                 </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="email">Email <span class="required">*</span></label>
-                        <input type="email" id="email" name="email" required placeholder="business@example.com">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="website">Website</label>
-                        <input type="text" id="website" name="website" placeholder="www.example.com">
-                        <p class="help-text">Optional: Include your website URL</p>
-                    </div>
-                </div>
-                
+
                 <div class="form-group">
-                    <label for="description">Description <span class="required">*</span></label>
-                    <textarea id="description" name="description" required placeholder="Tell us about your business, what you offer, and what makes you special..."></textarea>
+                    <label for="location">Location <span class="required">*</span></label>
+                    <input type="text" id="location" name="location" required
+                        placeholder="123 Main Street, City, State">
                 </div>
-                
-                <button type="submit" class="submit-btn">➕ Add Business</button>
+
+                <div class="form-group">
+                    <label for="owner">Owner <span class="required">*</span></label>
+                    <input type="text" id="owner" name="owner" required placeholder="Enter owner name">
+                </div>
+
+                <button type="submit" class="submit-btn">Add Business</button>
             </form>
         </div>
     </div>
 </body>
+
 </html>
