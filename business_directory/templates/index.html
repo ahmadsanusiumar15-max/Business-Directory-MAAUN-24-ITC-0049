@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,43 +11,40 @@
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
             color: #333;
             background-color: #f4f4f4;
         }
-        
+
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 20px;
         }
-        
+
         header {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             padding: 2rem 0;
             margin-bottom: 2rem;
             border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-        
-        .header-content {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             text-align: center;
         }
-        
+
         h1 {
             font-size: 2.5rem;
             margin-bottom: 0.5rem;
         }
-        
+
         .subtitle {
             font-size: 1.1rem;
             opacity: 0.9;
         }
-        
+
         .nav-buttons {
             display: flex;
             justify-content: center;
@@ -54,7 +52,7 @@
             margin: 2rem 0;
             flex-wrap: wrap;
         }
-        
+
         .btn {
             padding: 12px 24px;
             border: none;
@@ -65,99 +63,56 @@
             transition: all 0.3s ease;
             display: inline-block;
         }
-        
+
         .btn-primary {
             background: #667eea;
             color: white;
         }
-        
+
         .btn-primary:hover {
             background: #5a6fd8;
             transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
         }
-        
+
         .btn-secondary {
             background: #48bb78;
             color: white;
         }
-        
+
         .btn-secondary:hover {
             background: #38a169;
             transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
         }
-        
-        .search-container {
-            text-align: center;
-            margin: 2rem 0;
-        }
-        
-        .search-form {
-            display: inline-block;
-            position: relative;
-            max-width: 500px;
-            width: 100%;
-        }
-        
-        .search-input {
-            width: 100%;
-            padding: 12px 50px 12px 20px;
-            border: 2px solid #ddd;
-            border-radius: 25px;
-            font-size: 16px;
-            outline: none;
-            transition: border-color 0.3s ease;
-        }
-        
-        .search-input:focus {
-            border-color: #667eea;
-        }
-        
-        .search-btn {
-            position: absolute;
-            right: 5px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: #667eea;
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 36px;
-            height: 36px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
+
         .business-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
             gap: 2rem;
             margin-top: 2rem;
         }
-        
+
         .business-card {
             background: white;
             border-radius: 15px;
             padding: 1.5rem;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-        
+
         .business-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
         }
-        
+
         .business-name {
             font-size: 1.4rem;
             font-weight: bold;
             color: #667eea;
             margin-bottom: 0.5rem;
         }
-        
+
         .business-category {
             display: inline-block;
             background: #e2e8f0;
@@ -167,67 +122,53 @@
             font-size: 0.85rem;
             margin-bottom: 1rem;
         }
-        
+
         .business-info {
             margin-bottom: 0.5rem;
             color: #666;
         }
-        
-        .business-description {
-            color: #555;
-            font-style: italic;
+
+        .business-timestamp {
+            text-align: right;
+            color: #999;
+            font-size: 0.85rem;
             margin-top: 1rem;
             padding-top: 1rem;
             border-top: 1px solid #eee;
         }
-        
+
         .no-businesses {
             text-align: center;
             padding: 3rem;
             background: white;
             border-radius: 15px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
-        
-        .alert {
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
             padding: 1rem;
             border-radius: 8px;
             margin-bottom: 1rem;
             text-align: center;
         }
-        
-        .alert-success {
-            background: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
-        
-        .alert-error {
-            background: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
-        
-        .page-title {
-            text-align: center;
-            color: #333;
-            margin-bottom: 1rem;
-        }
-        
+
         @media (max-width: 768px) {
             .business-grid {
                 grid-template-columns: 1fr;
             }
-            
+
             h1 {
                 font-size: 2rem;
             }
-            
+
             .nav-buttons {
                 flex-direction: column;
                 align-items: center;
             }
-            
+
             .btn {
                 width: 200px;
                 text-align: center;
@@ -235,75 +176,49 @@
         }
     </style>
 </head>
+
 <body>
     <div class="container">
         <header>
-            <div class="header-content">
-                <h1>🏢 Local Business Directory</h1>
-                <p class="subtitle">Discover and support local businesses in your community</p>
-            </div>
+            <h1>Local Business Directory</h1>
+            <p class="subtitle">Discover and support local businesses in your community</p>
         </header>
-        
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    <div class="alert alert-{{ category }}">
-                        {{ message }}
-                    </div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
-        
-        <div class="nav-buttons">
-            <a href="{{ url_for('index') }}" class="btn btn-primary">🏠 Home</a>
-            <a href="{{ url_for('add_business') }}" class="btn btn-secondary">➕ Add Business</a>
-            <a href="{{ url_for('recent_businesses') }}" class="btn btn-primary">🕐 Recent</a>
-        </div>
-        
-        {% if search_query %}
-            <h2 class="page-title">Search Results for "{{ search_query }}"</h2>
-        {% elif category %}
-            <h2 class="page-title">Businesses in {{ category }}</h2>
-        {% else %}
-            <h2 class="page-title">All Local Businesses</h2>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
         {% endif %}
-        
-        <div class="search-container">
-            <form class="search-form" action="{{ url_for('search') }}" method="GET">
-                <input type="text" name="q" class="search-input" placeholder="Search businesses..." value="{{ search_query or '' }}">
-                <button type="submit" class="search-btn">🔍</button>
-            </form>
+
+        <div class="nav-buttons">
+            <a href="/add" class="btn btn-secondary">Add Business</a>
+            <a href="/recent" class="btn btn-primary">Recently Added</a>
         </div>
-        
+
         {% if businesses %}
-            <div class="business-grid">
-                {% for business in businesses %}
-                    <div class="business-card">
-                        <h3 class="business-name">{{ business.name }}</h3>
-                        <span class="business-category">{{ business.category }}</span>
-                        
-                        <div class="business-info">
-                            <strong>📍 Address:</strong> {{ business.address }}<br>
-                            <strong>📞 Phone:</strong> {{ business.phone }}<br>
-                            <strong>📧 Email:</strong> {{ business.email }}<br>
-                            {% if business.website %}
-                                <strong>🌐 Website:</strong> <a href="{{ business.website }}" target="_blank">{{ business.website }}</a><br>
-                            {% endif %}
-                        </div>
-                        
-                        <div class="business-description">
-                            {{ business.description }}
-                        </div>
-                    </div>
-                {% endfor %}
+        <div class="business-grid">
+            {% for business in businesses %}
+            <div class="business-card">
+                <h3 class="business-name">{{ business.name }}</h3>
+                <span class="business-category">{{ business.category }}</span>
+
+                <div class="business-info">
+                    <strong>📍 Location:</strong> {{ business.location }}<br>
+                    <strong>👤 Owner:</strong> {{ business.owner }}
+                </div>
+
+                <div class="business-timestamp">
+                    Added: {{ business.created_at.strftime('%Y-%m-%d %H:%M:%S') }}
+                </div>
             </div>
+            {% endfor %}
+        </div>
         {% else %}
-            <div class="no-businesses">
-                <h3>No businesses found</h3>
-                <p>Be the first to add a business to the directory!</p>
-                <a href="{{ url_for('add_business') }}" class="btn btn-secondary">Add Your Business</a>
-            </div>
+        <div class="no-businesses">
+            <h3>No businesses found</h3>
+            <p>Be the first to add a business to the directory!</p>
+            <a href="/add" class="btn btn-secondary">Add Your Business</a>
+        </div>
         {% endif %}
     </div>
 </body>
+
 </html>
