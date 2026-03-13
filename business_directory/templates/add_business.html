@@ -11,6 +11,97 @@
         .navbar-brand {
             font-weight: bold;
         }
+
+        .page-header {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+            border-radius: 15px;
+        }
+
+        .page-header h1 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .page-header .lead {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        .form-container {
+            background: white;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .form-header h2 {
+            color: #495057;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-body {
+            padding: 2.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control,
+        .form-select {
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #28a745;
+            box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border: none;
+            padding: 12px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+        }
+
+        .required-star {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
     </style>
 </head>
 
@@ -48,38 +139,40 @@
         {% endif %}
 
         <!-- Header Section -->
-        <div class="row mb-4">
-            <div class="col-12 text-center">
-                <h1 class="display-4">Add Business</h1>
-                <p class="lead text-muted">Add your business to our community directory</p>
-                <a href="/" class="btn btn-outline-primary">← Back to Homepage</a>
+        <div class="page-header text-center mb-4">
+            <div class="container">
+                <h1 class="display-3">Add Business</h1>
+                <p class="lead">Add your business to our community directory</p>
+                <a href="/" class="btn btn-outline-light btn-lg">← Back to Homepage</a>
             </div>
         </div>
 
         <!-- Form Section -->
         <div class="row justify-content-center">
             <div class="col-lg-8 col-md-10">
-                <div class="card shadow">
-                    <div class="card-body p-4">
-                        <h2 class="card-title text-center mb-4">📝 Add Your Business</h2>
-
+                <div class="form-container">
+                    <div class="form-header">
+                        <h2>📝 Add Your Business</h2>
+                        <p class="text-muted mb-0">Fill in the details below to register your business</p>
+                    </div>
+                    <div class="form-body">
                         <form method="POST" action="/add">
-                            <div class="row g-3">
+                            <div class="row g-4">
                                 <!-- Business Name -->
                                 <div class="col-12">
                                     <label for="name" class="form-label">
-                                        Business Name <span class="text-danger">*</span>
+                                        Business Name <span class="required-star">*</span>
                                     </label>
-                                    <input type="text" class="form-control" id="name" name="name" required
-                                        placeholder="Enter your business name">
+                                    <input type="text" class="form-control form-control-lg" id="name" name="name"
+                                        required placeholder="Enter your business name">
                                 </div>
 
                                 <!-- Category -->
                                 <div class="col-md-6">
                                     <label for="category" class="form-label">
-                                        Category <span class="text-danger">*</span>
+                                        Category <span class="required-star">*</span>
                                     </label>
-                                    <select class="form-select" id="category" name="category" required>
+                                    <select class="form-select form-select-lg" id="category" name="category" required>
                                         <option value="">Select a category</option>
                                         <option value="Restaurant">Restaurant</option>
                                         <option value="Retail">Retail</option>
@@ -99,24 +192,24 @@
                                 <!-- Location -->
                                 <div class="col-md-6">
                                     <label for="location" class="form-label">
-                                        Location <span class="text-danger">*</span>
+                                        Location <span class="required-star">*</span>
                                     </label>
-                                    <input type="text" class="form-control" id="location" name="location" required
-                                        placeholder="123 Main Street, City, State">
+                                    <input type="text" class="form-control form-control-lg" id="location"
+                                        name="location" required placeholder="123 Main Street, City, State">
                                 </div>
 
                                 <!-- Owner -->
                                 <div class="col-12">
                                     <label for="owner" class="form-label">
-                                        Owner <span class="text-danger">*</span>
+                                        Owner <span class="required-star">*</span>
                                     </label>
-                                    <input type="text" class="form-control" id="owner" name="owner" required
-                                        placeholder="Enter owner name">
+                                    <input type="text" class="form-control form-control-lg" id="owner" name="owner"
+                                        required placeholder="Enter owner name">
                                 </div>
 
                                 <!-- Submit Button -->
                                 <div class="col-12 text-center mt-4">
-                                    <button type="submit" class="btn btn-success btn-lg px-5">
+                                    <button type="submit" class="btn btn-submit">
                                         ➕ Add Business
                                     </button>
                                 </div>

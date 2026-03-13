@@ -14,14 +14,85 @@
 
         .business-card {
             transition: transform 0.2s;
+            border: none;
         }
 
         .business-card:hover {
             transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
         }
 
         .badge-category {
             font-size: 0.8rem;
+            padding: 6px 12px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+            border-radius: 15px;
+        }
+
+        .page-header h1 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .page-header .lead {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        .business-info-item {
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #f8f9fa;
+        }
+
+        .business-info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .business-info-label {
+            font-weight: 600;
+            color: #495057;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .business-info-value {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .quick-actions {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .alert-info {
+            border: none;
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+            color: white;
+        }
+
+        .card-footer {
+            background: #f8f9fa !important;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .empty-state {
+            padding: 4rem 2rem;
+        }
+
+        .empty-state h3 {
+            color: #6c757d;
+            margin-bottom: 1.5rem;
         }
     </style>
 </head>
@@ -69,19 +140,19 @@
         </div>
 
         <!-- Header Section -->
-        <div class="row mb-4">
-            <div class="col-12 text-center">
-                <h1 class="display-4">Local Business Directory</h1>
-                <p class="lead text-muted">Discover and support local businesses in your community</p>
+        <div class="page-header text-center mb-4">
+            <div class="container">
+                <h1 class="display-3">Local Business Directory</h1>
+                <p class="lead">Discover and support local businesses in your community</p>
             </div>
         </div>
 
         <!-- Quick Actions -->
-        <div class="row mb-4">
-            <div class="col-12">
-                <div class="d-flex justify-content-center gap-2">
-                    <a href="/add" class="btn btn-success">➕ Add Business</a>
-                    <a href="/recent" class="btn btn-info">🕐 Recently Added</a>
+        <div class="quick-actions">
+            <div class="container">
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="/add" class="btn btn-success btn-lg">➕ Add Business</a>
+                    <a href="/recent" class="btn btn-info btn-lg">🕐 Recently Added</a>
                 </div>
             </div>
         </div>
@@ -93,21 +164,21 @@
             <div class="col">
                 <div class="card business-card h-100 shadow-sm">
                     <div class="card-body">
-                        <h5 class="card-title text-primary">{{ business.name }}</h5>
+                        <h5 class="card-title text-primary fw-bold">{{ business.name }}</h5>
                         <span class="badge bg-secondary badge-category">{{ business.category }}</span>
 
                         <div class="mt-3">
-                            <p class="mb-2">
-                                <strong>📍 Location:</strong><br>
-                                <small class="text-muted">{{ business.location }}</small>
-                            </p>
-                            <p class="mb-2">
-                                <strong>👤 Owner:</strong><br>
-                                <small class="text-muted">{{ business.owner }}</small>
-                            </p>
+                            <div class="business-info-item">
+                                <span class="business-info-label">📍 Location</span>
+                                <span class="business-info-value">{{ business.location }}</span>
+                            </div>
+                            <div class="business-info-item">
+                                <span class="business-info-label">👤 Owner</span>
+                                <span class="business-info-value">{{ business.owner }}</span>
+                            </div>
                         </div>
                     </div>
-                    <div class="card-footer bg-light">
+                    <div class="card-footer">
                         <small class="text-muted">
                             📅 Added: {{ business.created_at.strftime('%Y-%m-%d %H:%M') }}
                         </small>
@@ -120,12 +191,12 @@
         <!-- No Businesses State -->
         <div class="row">
             <div class="col-12">
-                <div class="text-center py-5">
-                    <div class="card shadow-sm">
+                <div class="text-center empty-state">
+                    <div class="card shadow-sm border-0">
                         <div class="card-body">
                             <h3 class="card-title text-muted">No businesses have been added yet.</h3>
-                            <p class="card-text text-muted">Be the first to add a business to the directory!</p>
-                            <a href="/add" class="btn btn-success">Add Your Business</a>
+                            <p class="card-text text-muted fs-5">Be the first to add a business to the directory!</p>
+                            <a href="/add" class="btn btn-success btn-lg">Add Your Business</a>
                         </div>
                     </div>
                 </div>
