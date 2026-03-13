@@ -69,6 +69,15 @@ class BusinessStack:
             raise IndexError("Cannot pop from an empty stack")
         return self._stack.pop()
     
+    def total_businesses(self) -> int:
+        """
+        Get the total number of businesses currently stored.
+        
+        Returns:
+            int: Total number of businesses in the stack
+        """
+        return len(self._stack)
+    
     def peek(self) -> Business:
         """
         Return the most recent business without removing it.

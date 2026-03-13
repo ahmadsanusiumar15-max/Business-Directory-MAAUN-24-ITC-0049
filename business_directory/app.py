@@ -11,7 +11,8 @@ business_stack = BusinessStack()
 def home():
     """Home page - Show all businesses."""
     businesses = business_stack.get_all()
-    return render_template('index.html', businesses=businesses)
+    total_count = business_stack.total_businesses()
+    return render_template('index.html', businesses=businesses, total_businesses=total_count)
 
 @app.route('/add', methods=['GET', 'POST'])
 def add_business():
