@@ -1,23 +1,31 @@
 # Local Business Directory
 
-A simple Flask web application that allows users to view, add, and search for local businesses in their community.
+A simple Flask web application that allows users to view and add local businesses to a community directory using object-oriented programming and stack data structures.
 
 ## Features
 
-- **View Businesses**: Browse a complete list of local businesses
-- **Add Business**: Submit new businesses through an HTML form
-- **Recent Businesses**: View the most recently added businesses
-- **Search**: Search businesses by name, category, or description
-- **Category Filtering**: Filter businesses by specific categories
-- **Responsive Design**: Mobile-friendly interface
+- **View Businesses**: Browse all local businesses in a clean, responsive interface
+- **Add Business**: Submit new businesses through an HTML form with validation
+- **Recent Businesses**: View the most recently added businesses in chronological order
+- **Object-Oriented Design**: Uses proper Python OOP principles with Business class
+- **Stack Data Structure**: Implements BusinessStack for managing business objects
+- **Responsive Design**: Mobile-friendly interface with modern CSS styling
+
+## Technologies Used
+
+- **Backend**: Flask (Python web framework)
+- **Frontend**: HTML5 with custom CSS
+- **Data Storage**: In-memory Python stack data structure
+- **Programming**: Object-Oriented Python with dataclasses
+- **Styling**: Custom CSS with gradient designs and hover effects
 
 ## Project Structure
 
 ```
 business_directory/
 ├── app.py                 # Main Flask application with routes
-├── models.py              # Business data model
-├── stack_manager.py       # Business management logic
+├── models.py              # Business OOP class with datetime
+├── stack_manager.py       # BusinessStack data structure
 ├── templates/             # HTML templates
 │   ├── index.html         # Home page with business listings
 │   ├── add_business.html  # Form to add new businesses
@@ -25,119 +33,76 @@ business_directory/
 └── README.md              # This file
 ```
 
-## Technology Stack
+## How to Run the Flask App Locally
 
-- **Backend**: Flask (Python web framework)
-- **Frontend**: HTML5 with custom CSS
-- **Data Storage**: In-memory Python data structures
-- **Styling**: Custom CSS with modern design principles
+### 1. Install Python
 
-## Installation
+Make sure you have Python 3.7 or higher installed on your system.
 
-### Prerequisites
+### 2. Install Flask
 
-- Python 3.7 or higher
-- pip (Python package manager)
+Install Flask using pip:
+```bash
+pip install flask
+```
 
-### Setup Instructions
+### 3. Run the App
 
-1. **Clone or download the project** to your local machine
+Navigate to the project directory and run the Flask application:
+```bash
+cd business_directory
+python app.py
+```
 
-2. **Navigate to the project directory**:
-   ```bash
-   cd business_directory
-   ```
+### 4. Open Browser
 
-3. **Install Flask**:
-   ```bash
-   pip install flask
-   ```
-
-4. **Run the application**:
-   ```bash
-   python app.py
-   ```
-
-5. **Open your web browser** and navigate to:
-   ```
-   http://localhost:5000
-   ```
+Open your web browser and navigate to:
+```
+http://127.0.0.1:5000
+```
 
 ## Usage
 
 ### Adding a Business
 
-1. Click the "➕ Add Business" button on the home page
+1. Click the "Add Business" button on the home page
 2. Fill out the form with business information:
    - Business Name (required)
    - Category (required)
-   - Address (required)
-   - Phone (required)
-   - Email (required)
-   - Website (optional)
-   - Description (required)
-3. Click "➕ Add Business" to submit
+   - Location (required)
+   - Owner (required)
+3. Click "Add Business" to submit
 
 ### Viewing Businesses
 
-- **Home Page**: Shows all businesses in alphabetical order
-- **Recent Page**: Displays the most recently added businesses
-- **Search**: Use the search bar to find specific businesses
-- **Categories**: Click on category tags to filter by business type
-
-### Sample Data
-
-The application comes pre-loaded with sample businesses:
-- Ahmad's Cafe (Restaurant)
-- Tech Repair Shop (Technology)
-- Green Grocer (Grocery)
-
-## API Endpoints
-
-| Route | Method | Description |
-|-------|--------|-------------|
-| `/` | GET | Display all businesses |
-| `/add` | GET/POST | Add a new business |
-| `/recent` | GET | Show recent businesses |
-| `/search` | GET | Search businesses |
-| `/business/<id>` | GET | View business details |
-| `/category/<category>` | GET | Filter by category |
+- **Home Page**: Shows all businesses added to the directory
+- **Recent Page**: Displays the most recently added businesses first
+- **Navigation**: Use the navigation links to move between pages
 
 ## Data Management
 
-This application uses **in-memory data storage**, meaning:
+This application uses **in-memory data storage** with a stack data structure:
 - Data is stored in Python lists during runtime
 - Data is **lost when the application restarts**
 - No external database is required
-- Perfect for demonstration and development purposes
+- Perfect for demonstration and learning purposes
 
-## Customization
+## Technical Implementation
 
-### Adding New Categories
+### Business Class (models.py)
+- Object-oriented Python class with proper attributes
+- Uses datetime module for timestamp tracking
+- Includes display() method for formatted output
 
-Edit the `add_business.html` template to add more category options in the select dropdown.
+### BusinessStack (stack_manager.py)
+- Stack data structure implementation using Python lists
+- LIFO (Last In, First Out) principles
+- Methods: add_business(), get_all(), get_recent()
 
-### Styling
-
-All styles are embedded in the HTML templates using `<style>` tags. You can modify the CSS to customize the appearance.
-
-### Business Fields
-
-To add new fields to the business model:
-1. Update the `Business` dataclass in `models.py`
-2. Modify the form in `add_business.html`
-3. Update the `add_business()` method in `stack_manager.py`
-4. Adjust the template rendering in `index.html`
-
-## Security Notes
-
-- This is a demonstration application with basic security
-- In production, consider:
-  - Using a proper database (SQLite, PostgreSQL, etc.)
-  - Implementing user authentication
-  - Adding CSRF protection
-  - Input validation and sanitization
-  - Rate limiting for form submissions
+### Flask Routes (app.py)
+- `/` - Home page showing all businesses
+- `/add` - Form to add new businesses (GET/POST)
+- `/recent` - Most recently added businesses
 
 ## Troubleshooting
 
@@ -145,7 +110,7 @@ To add new fields to the business model:
 
 1. **Port already in use**: Change the port in `app.py`:
    ```python
-   app.run(debug=True, host='0.0.0.0', port=5001)
+   app.run(debug=True, port=5001)
    ```
 
 2. **Module not found**: Ensure Flask is installed:
@@ -157,13 +122,6 @@ To add new fields to the business model:
 
 ## Development
 
-### Running in Debug Mode
-
-The application runs in debug mode by default, which provides:
-- Automatic reloading on code changes
-- Detailed error messages
-- Interactive debugger
-
 ### Adding New Features
 
 1. **New routes**: Add to `app.py`
@@ -171,18 +129,11 @@ The application runs in debug mode by default, which provides:
 3. **Data models**: Update `models.py`
 4. **UI changes**: Modify templates in the `templates/` folder
 
-## License
+### Customization
 
-This project is provided for educational purposes. Feel free to modify and use it as needed.
-
-## Contributing
-
-To contribute to this project:
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
+- **Categories**: Edit the dropdown options in `add_business.html`
+- **Styling**: Modify CSS in the HTML templates
+- **Business Fields**: Update the Business class and corresponding forms
 
 ---
 
