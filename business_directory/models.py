@@ -32,17 +32,13 @@ class Business:
     
     def display(self) -> str:
         """
-        Return a formatted string describing the business.
+        Return a nicely formatted string describing the business.
         
         Returns:
-            str: Formatted description of the business
+            str: Formatted description of the business in the format:
+                 "BusinessName (Category) - Location | Owner: OwnerName"
         """
-        return (f"ID: {self.id}\n"
-                f"Business: {self.name}\n"
-                f"Category: {self.category}\n"
-                f"Location: {self.location}\n"
-                f"Owner: {self.owner}\n"
-                f"Created: {self.created_at.strftime('%Y-%m-%d %H:%M:%S')}")
+        return f"{self.name} ({self.category}) - {self.location} | Owner: {self.owner}"
     
     def __str__(self) -> str:
         """String representation of the Business object."""
