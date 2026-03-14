@@ -3,39 +3,48 @@ from models import Business
 
 
 class BusinessStack:
-    """A stack data structure for managing Business objects using Python list."""
+    """
+    Stack data structure for managing Business objects.
+    
+    Implements LIFO (Last In, First Out) principles using Python lists.
+    Each business is added to the top (end) of the stack.
+    """
     
     def __init__(self):
-        """Initialize an empty stack for storing Business objects."""
-        self._stack: List[Business] = []
+        """
+        Initialize an empty BusinessStack.
+        """
+        self._stack = []
     
     def add_business(self, business: Business) -> None:
         """
-        Push a business object onto the stack using append().
+        Add a business to the top of the stack.
         
         Args:
-            business (Business): The business object to add to the stack
+            business (Business): The business object to add
         """
         self._stack.append(business)
     
-    def get_all(self) -> List[Business]:
+    def get_all(self) -> list[Business]:
         """
-        Return all businesses in the stack.
+        Get all businesses from the stack.
         
         Returns:
-            List[Business]: All business objects currently in the stack
+            list[Business]: All businesses in the stack (oldest first)
         """
-        return self._stack.copy()
+        return self._stack
     
-    def get_recent(self) -> List[Business]:
+    def get_recent(self, count: int = 5) -> list[Business]:
         """
-        Return businesses ordered from most recent to oldest.
-        Since stack uses append(), the last item is most recent.
+        Get the most recently added businesses.
+        
+        Args:
+            count (int): Number of recent businesses to return (default: 5)
         
         Returns:
-            List[Business]: Businesses ordered from most recent to oldest
+            list[Business]: Most recent businesses (newest first)
         """
-        return self._stack[::-1]  # Reverse the stack to get most recent first
+        return self._stack[-count:] if self._stack else []
     
     def is_empty(self) -> bool:
         """
@@ -48,7 +57,7 @@ class BusinessStack:
     
     def size(self) -> int:
         """
-        Get the number of businesses in the stack.
+        Get the current size of the stack.
         
         Returns:
             int: Number of businesses in the stack
@@ -57,7 +66,7 @@ class BusinessStack:
     
     def pop_business(self) -> Business:
         """
-        Remove and return the most recent business (LIFO).
+        Remove and return the most recently added business.
         
         Returns:
             Business: The most recently added business
@@ -68,15 +77,6 @@ class BusinessStack:
         if self.is_empty():
             raise IndexError("Cannot pop from an empty stack")
         return self._stack.pop()
-    
-    def total_businesses(self) -> int:
-        """
-        Get the total number of businesses currently stored.
-        
-        Returns:
-            int: Total number of businesses in the stack
-        """
-        return len(self._stack)
     
     def peek(self) -> Business:
         """
@@ -91,3 +91,12 @@ class BusinessStack:
         if self.is_empty():
             raise IndexError("Cannot peek at an empty stack")
         return self._stack[-1]
+    
+    def total_businesses(self) -> int:
+        """
+        Get the total number of businesses currently stored.
+        
+        Returns:
+            int: Total number of businesses in the stack
+        """
+        return len(self._stack)

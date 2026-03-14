@@ -23,8 +23,67 @@
         }
 
         .badge-category {
-            font-size: 0.8rem;
-            padding: 6px 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .badge-category:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .badge-restaurant {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+        }
+
+        .badge-retail {
+            background: linear-gradient(135deg, #4ecdc4, #44a3aa);
+        }
+
+        .badge-technology {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .badge-healthcare {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+        }
+
+        .badge-education {
+            background: linear-gradient(135deg, #f6ad55, #ed8936);
+        }
+
+        .badge-professional-services {
+            background: linear-gradient(135deg, #9f7aea, #805ad5);
+        }
+
+        .badge-grocery {
+            background: linear-gradient(135deg, #68d391, #48bb78);
+        }
+
+        .badge-entertainment {
+            background: linear-gradient(135deg, #fc8181, #f56565);
+        }
+
+        .badge-automotive {
+            background: linear-gradient(135deg, #63b3ed, #4299e1);
+        }
+
+        .badge-beauty {
+            background: linear-gradient(135deg, #f687b3, #ed64a6);
+        }
+
+        .badge-fitness {
+            background: linear-gradient(135deg, #90cdf4, #63b3ed);
+        }
+
+        .badge-other {
+            background: linear-gradient(135deg, #a0aec0, #718096);
         }
 
         .page-header {
@@ -181,7 +240,9 @@
                     </div>
                     <div class="card-body">
                         <h5 class="card-title text-primary fw-bold">{{ business.name }}</h5>
-                        <span class="badge bg-secondary badge-category">{{ business.category }}</span>
+                        <span
+                            class="badge badge-category {% if business.category == 'Restaurant' %}badge-restaurant{% elif business.category == 'Retail' %}badge-retail{% elif business.category == 'Technology' %}badge-technology{% elif business.category == 'Healthcare' %}badge-healthcare{% elif business.category == 'Education' %}badge-education{% elif business.category == 'Professional Services' %}badge-professional-services{% elif business.category == 'Grocery' %}badge-grocery{% elif business.category == 'Entertainment' %}badge-entertainment{% elif business.category == 'Automotive' %}badge-automotive{% elif business.category == 'Beauty' %}badge-beauty{% elif business.category == 'Fitness' %}badge-fitness{% else %}badge-other{% endif %}">{{
+                            business.category }}</span>
 
                         <div class="mt-3">
                             <div class="business-info-item">

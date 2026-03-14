@@ -157,7 +157,7 @@
 </head>
 
 <body>
-    <!-- Navbar -->
+    <!-- Navigation Bar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
         <div class="container">
             <a class="navbar-brand" href="/">🏢 Local Business Directory</a>
@@ -180,8 +180,9 @@
         </div>
     </nav>
 
-    <!-- Main Content -->
+    <!-- Main Content Container -->
     <div class="container mt-4">
+        <!-- Error Alert Display -->
         {% if error %}
         <div class="alert alert-danger alert-dismissible fade show" role="alert">
             {{ error }}
@@ -198,7 +199,7 @@
             </div>
         </div>
 
-        <!-- Header Section -->
+        <!-- Page Header -->
         <div class="page-header text-center mb-4">
             <div class="container">
                 <h1 class="display-3">Local Business Directory</h1>
@@ -206,7 +207,7 @@
             </div>
         </div>
 
-        <!-- Quick Actions -->
+        <!-- Quick Action Buttons -->
         <div class="quick-actions">
             <div class="container">
                 <div class="d-flex justify-content-center gap-3">
@@ -216,6 +217,7 @@
             </div>
         </div>
 
+        <!-- Business Listings Section -->
         {% if businesses %}
         <!-- Business Cards Grid -->
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
@@ -223,22 +225,31 @@
             <div class="col">
                 <div class="card business-card h-100 shadow-sm">
                     <div class="card-body">
+                        <!-- Business Name -->
                         <h5 class="card-title text-primary fw-bold">{{ business.name }}</h5>
+
+                        <!-- Category Badge -->
                         <span
                             class="badge badge-category {% if business.category == 'Restaurant' %}badge-restaurant{% elif business.category == 'Retail' %}badge-retail{% elif business.category == 'Technology' %}badge-technology{% elif business.category == 'Healthcare' %}badge-healthcare{% elif business.category == 'Education' %}badge-education{% elif business.category == 'Professional Services' %}badge-professional-services{% elif business.category == 'Grocery' %}badge-grocery{% elif business.category == 'Entertainment' %}badge-entertainment{% elif business.category == 'Automotive' %}badge-automotive{% elif business.category == 'Beauty' %}badge-beauty{% elif business.category == 'Fitness' %}badge-fitness{% else %}badge-other{% endif %}">{{
                             business.category }}</span>
 
+                        <!-- Business Information -->
                         <div class="mt-3">
+                            <!-- Location -->
                             <div class="business-info-item">
                                 <span class="business-info-label">📍 Location</span>
                                 <span class="business-info-value">{{ business.location }}</span>
                             </div>
+
+                            <!-- Owner -->
                             <div class="business-info-item">
                                 <span class="business-info-label">👤 Owner</span>
                                 <span class="business-info-value">{{ business.owner }}</span>
                             </div>
                         </div>
                     </div>
+
+                    <!-- Card Footer with Timestamp -->
                     <div class="card-footer">
                         <small class="text-muted">
                             📅 Added: {{ business.created_at.strftime('%Y-%m-%d %H:%M') }}
@@ -249,7 +260,7 @@
             {% endfor %}
         </div>
         {% else %}
-        <!-- No Businesses State -->
+        <!-- Empty State Message -->
         <div class="row">
             <div class="col-12">
                 <div class="text-center empty-state">
@@ -266,7 +277,7 @@
         {% endif %}
     </div>
 
-    <!-- Bootstrap JS -->
+    <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
